@@ -33,7 +33,7 @@ def read_log(text):
 
 def uptime_percent(up, total):
     """Return the percentage of devices that are up, rounded to 1 decimal. 0 devices gives 0.0."""
-    if total < 0:
+    if total == 0:
         return 0.0
     return round(100 * up / total, 1)
 
