@@ -12,14 +12,14 @@ pipeline {
                 sh 'python3 -m venv .venv && .venv/bin/pip install -q pytest'
             }
         }
-        stage('Build image') {
-            steps {
-                sh 'docker build --build-arg SEED=$SEED -t bytown-linkwatch:seed-$SEED .'
-            }
-        }
         stage('Test') {
             steps {
                 sh '.venv/bin/python -m pytest -q'
+            }
+        }
+        stage('Build image') {
+            steps {
+                sh 'docker build --build-arg SEED=$SEED -t bytown-linkwatch:seed-$SEED .'
             }
         }
     }
